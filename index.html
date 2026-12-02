@@ -7,26 +7,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="EJZP Honorarios" />
+  <meta name="apple-mobile-web-app-title" content="TREZE Honorarios" />
   <meta name="format-detection" content="telephone=no" />
   <title>EJZP Honorarios Pro — Calculadora Forense Venezuela</title>
+
+  <!-- Emblema TREZE embebido para iPhone (Apple Touch Icon y Favicon) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A0A0A'/%3E%3Crect x='18' y='18' width='476' height='476' rx='96' fill='none' stroke='%23D4AF37' stroke-width='10'/%3E%3Cpath d='M145 128h222v44h-87v140h-48V172h-87z' fill='%23D4AF37'/%3E%3Cpath d='M185 215h158l-98 115h102v42H175l98-115h-88z' fill='%23F3D266'/%3E%3Ctext x='256' y='442' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='56' letter-spacing='10' fill='%23D4AF37'%3ETREZE%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A0A0A'/%3E%3Cpath d='M145 128h222v44h-87v140h-48V172h-87z' fill='%23D4AF37'/%3E%3Cpath d='M185 215h158l-98 115h102v42H175l98-115h-88z' fill='%23F3D266'/%3E%3Ctext x='256' y='442' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='900' font-size='56' letter-spacing='10' fill='%23D4AF37'%3ETREZE%3C/text%3E%3C/svg%3E" />
+
   <style>
     :root {
       --navy-950: #070d1a;
       --navy-900: #0b1120;
       --navy-800: #131e36;
       --navy-700: #1e2f52;
+      --carbon-950: #0a0a0a;
       --gold-600: #996e05;
       --gold-500: #b8860b;
-      --gold-400: #d4a328;
+      --gold-400: #d4af37;
+      --gold-300: #f3d266;
       --gold-100: #fbf5e6;
-      --bg-page: #f4f6f9;
+      --bg-page: #f1f5f9;
       --bg-card: #ffffff;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border-light: #e2e8f0;
-      --green-bg: #ecfdf5;
-      --green-border: #a7f3d0;
+      --border-light: #cbd5e1;
       --green-text: #065f46;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -53,26 +58,25 @@
       width: 100%;
       max-width: 100vw;
       min-height: 100dvh;
-      min-height: -webkit-fill-available;
       overflow-x: hidden;
       background-color: var(--bg-page);
-      padding-bottom: calc(88px + var(--safe-bottom));
+      padding-bottom: calc(92px + var(--safe-bottom));
       touch-action: manipulation;
     }
 
-    /* HEADER INSTITUCIONAL FIJO CON SAFE AREA SUPERIOR */
+    /* HEADER INSTITUCIONAL CON EMBLEMA TREZE */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
       background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
       color: #ffffff;
       padding-top: calc(12px + var(--safe-top));
       padding-left: 16px;
       padding-right: 16px;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--gold-500);
-      box-shadow: 0 4px 16px rgba(11, 17, 32, 0.22);
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold-400);
+      box-shadow: 0 4px 16px rgba(11, 17, 32, 0.25);
     }
 
     .header-top {
@@ -89,40 +93,39 @@
       min-width: 0;
     }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
+    .treze-badge {
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
-      color: var(--navy-950);
+      background: var(--carbon-950);
+      border: 1.5px solid var(--gold-400);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(184, 134, 11, 0.4);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #f8dfa0;
+      letter-spacing: 0.3px;
+      color: var(--gold-300);
       line-height: 1.2;
     }
 
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #cbd5e1;
       font-weight: 500;
       line-height: 1.25;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .brand-motto {
       font-size: 10.5px;
       font-style: italic;
       color: var(--gold-400);
-      letter-spacing: 0.5px;
     }
 
     .btn-reset {
@@ -130,8 +133,8 @@
       min-height: 44px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(212, 163, 40, 0.4);
-      color: #f8dfa0;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-300);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -140,17 +143,16 @@
     }
 
     .btn-reset:active {
-      transform: scale(0.95);
-      background: rgba(255, 255, 255, 0.16);
+      transform: scale(0.94);
     }
 
-    /* BARRA TASA BCV RÁPIDA EN HEADER */
+    /* BARRA TASA BCV */
     .bcv-bar {
       margin-top: 10px;
-      background: rgba(7, 13, 26, 0.72);
-      border: 1px solid rgba(212, 163, 40, 0.32);
-      border-radius: 14px;
-      padding: 8px 12px;
+      background: rgba(7, 13, 26, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 13px;
+      padding: 6px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -160,7 +162,7 @@
     .bcv-label {
       font-size: 12px;
       font-weight: 700;
-      color: #f8dfa0;
+      color: var(--gold-300);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -178,7 +180,7 @@
       color: #94a3b8;
     }
 
-    /* REGLA ESTRICTA iOS: font-size >= 16px EN TODOS LOS INPUTS Y SELECTS PARA EVITAR AUTO-ZOOM */
+    /* REGLA iOS WEBKIT: font-size >= 16px PARA EVITAR ZOOM AUTOMÁTICO */
     input[type="text"],
     input[type="number"],
     select,
@@ -193,16 +195,16 @@
 
     .input-bcv {
       width: 112px;
-      height: 40px;
+      height: 38px;
       background: #131e36;
-      border: 1px solid var(--gold-400);
+      border: 1.5px solid var(--gold-400);
       color: #ffffff;
       font-weight: 800;
       text-align: right;
       padding: 0 10px;
     }
 
-    /* CONTENEDOR PRINCIPAL DE COLUMNA ÚNICA */
+    /* CONTENEDOR COLUMNA ÚNICA */
     .main-container {
       width: 100%;
       max-width: 540px;
@@ -217,19 +219,18 @@
       display: none !important;
     }
 
-    /* TARJETAS LIMPIAS DE ALTO CONTRASTE */
     .card {
       background: var(--bg-card);
       border-radius: 18px;
       padding: 16px;
-      border: 1px solid var(--border-light);
+      border: 1px solid #e2e8f0;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     .card-navy {
       background: linear-gradient(145deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #ffffff;
-      border: 1px solid rgba(184, 134, 11, 0.45);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
       border-radius: 18px;
       padding: 16px;
       box-shadow: 0 6px 18px rgba(11, 17, 32, 0.16);
@@ -240,12 +241,18 @@
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--gold-600);
       margin-bottom: 8px;
     }
 
-    /* BUSCADOR INSTANTÁNEO */
+    /* BUSCADOR CON DESPLEGABLE INTERACTIVO AL TOCAR */
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+      z-index: 40;
+    }
+
     .search-box {
       position: relative;
       width: 100%;
@@ -262,36 +269,172 @@
 
     .search-input {
       width: 100%;
-      height: 50px;
+      height: 52px;
       background: #ffffff;
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--navy-800);
       color: var(--text-main);
-      padding: 0 44px 0 42px;
-      font-weight: 600;
-      transition: border-color 0.15s;
+      padding: 0 78px 0 42px;
+      font-weight: 700;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .search-input:focus {
       border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
     }
 
-    .btn-clear-search {
+    .search-actions-right {
       position: absolute;
       right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      width: 38px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-search-icon {
+      width: 36px;
       height: 38px;
       border: none;
-      background: #e2e8f0;
-      color: #334155;
       border-radius: 10px;
-      font-weight: 800;
-      font-size: 15px;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
-    /* SELECTORES CON FLECHA SVG PERSONALIZADA */
+    .btn-dropdown-toggle {
+      background: var(--navy-900);
+      color: var(--gold-300);
+    }
+
+    /* LISTA DESPLEGABLE EN VIVO (DROPDOWN TÁCTIL) */
+    .autocomplete-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      max-height: 310px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #ffffff;
+      border: 2px solid var(--gold-500);
+      border-radius: 16px;
+      box-shadow: 0 14px 32px rgba(7, 13, 26, 0.28);
+      z-index: 80;
+    }
+
+    .dropdown-header-bar {
+      position: sticky;
+      top: 0;
+      background: var(--navy-900);
+      color: var(--gold-300);
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .dropdown-close-btn {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dropdown-option {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .dropdown-option:active,
+    .dropdown-option.is-active {
+      background: var(--gold-100);
+    }
+
+    .dropdown-opt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-opt-area {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--navy-900);
+      background: #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .dropdown-opt-price {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--green-text);
+    }
+
+    .dropdown-opt-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    /* CHIPS DE ACCESO RÁPIDO */
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy-900);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip-btn:active {
+      background: var(--navy-900);
+      color: var(--gold-300);
+      border-color: var(--gold-400);
+    }
+
+    /* SELECTORES NATIVOS iOS */
+    .select-group {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .select-wrap {
       position: relative;
       width: 100%;
@@ -321,7 +464,7 @@
       color: var(--navy-800);
     }
 
-    /* CONTROLES SEGMENTADOS TÁCTILES ESTILO iOS */
+    /* MODALIDADES TÁCTILES */
     .mod-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -329,34 +472,29 @@
     }
 
     .mod-btn {
-      min-height: 48px;
+      min-height: 46px;
       padding: 8px 10px;
       border-radius: 13px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
       color: #334155;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.12s ease;
     }
 
     .mod-btn.active {
       background: var(--navy-900);
-      border-color: var(--gold-500);
-      color: #f8dfa0;
+      border-color: var(--gold-400);
+      color: var(--gold-300);
       box-shadow: 0 3px 10px rgba(11, 17, 32, 0.2);
     }
 
-    .mod-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* FILA DE CONTROLES RÁPIDOS (CANTIDAD + COMPLEJIDAD + TRASLADO) */
+    /* CONTROLES DE CANTIDAD, COMPLEJIDAD Y TRASLADO */
     .controls-row {
       display: flex;
       flex-direction: column;
@@ -374,7 +512,7 @@
     }
 
     .stepper-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -386,8 +524,8 @@
     }
 
     .btn-step {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       border: none;
       background: var(--navy-900);
@@ -401,20 +539,18 @@
     }
 
     .btn-step:active {
-      transform: scale(0.93);
-      background: var(--gold-500);
+      background: var(--gold-400);
       color: var(--navy-950);
     }
 
     .step-value {
-      min-width: 34px;
+      min-width: 32px;
       text-align: center;
       font-size: 18px;
       font-weight: 800;
       color: var(--navy-900);
     }
 
-    /* SWITCH NATIVO iOS PARA TRASLADO EXTRAMUROS */
     .switch-row {
       display: flex;
       align-items: center;
@@ -480,10 +616,10 @@
       transform: translateX(20px);
     }
 
-    /* PANEL DE RESULTADO INMEDIATO (MÍNIMO VS MÁXIMO) */
+    /* PANEL DE RESULTADO INMEDIATO */
     .result-banner {
       background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-800) 100%);
-      border: 2px solid var(--gold-500);
+      border: 2px solid var(--gold-400);
       border-radius: 20px;
       padding: 16px;
       color: #ffffff;
@@ -498,9 +634,9 @@
 
     .result-badge {
       display: inline-block;
-      background: rgba(212, 163, 40, 0.2);
-      border: 1px solid rgba(212, 163, 40, 0.5);
-      color: #f8dfa0;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--gold-300);
       font-size: 11px;
       font-weight: 800;
       padding: 3px 9px;
@@ -510,7 +646,7 @@
     }
 
     .result-title {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       line-height: 1.3;
       color: #ffffff;
@@ -519,7 +655,7 @@
     .result-sub {
       font-size: 12px;
       color: #cbd5e1;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .price-cards-stack {
@@ -550,14 +686,13 @@
     }
 
     .price-box-min .price-tag { color: #6ee7b7; }
-    .price-box-max .price-tag { color: #f8dfa0; }
+    .price-box-max .price-tag { color: var(--gold-300); }
 
     .price-usd {
       font-size: 24px;
       font-weight: 900;
       color: #ffffff;
       margin-top: 2px;
-      letter-spacing: -0.3px;
     }
 
     .price-ves {
@@ -567,13 +702,12 @@
       margin-top: 2px;
     }
 
-    /* BOTONES PRINCIPALES DE ACCIÓN */
     .btn-gold {
       width: 100%;
       min-height: 52px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-500) 100%);
       color: var(--navy-950);
       font-size: 15px;
       font-weight: 900;
@@ -596,7 +730,7 @@
       border: 1.5px solid var(--navy-900);
       border-radius: 14px;
       background: var(--navy-900);
-      color: #f8dfa0;
+      color: var(--gold-300);
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
@@ -606,11 +740,7 @@
       gap: 8px;
     }
 
-    .btn-navy:active {
-      transform: scale(0.98);
-    }
-
-    /* TARJETAS DE RESULTADOS FILTRADOS / CATÁLOGO */
+    /* TARJETAS DE RESULTADOS */
     .item-card {
       background: #ffffff;
       border: 1.5px solid #e2e8f0;
@@ -636,7 +766,7 @@
       font-size: 11px;
       font-weight: 800;
       background: var(--navy-900);
-      color: #f8dfa0;
+      color: var(--gold-300);
       padding: 3px 8px;
       border-radius: 7px;
     }
@@ -712,13 +842,13 @@
       border-radius: 12px;
       border: none;
       background: var(--navy-900);
-      color: #f8dfa0;
+      color: var(--gold-300);
       font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    /* COTIZACIÓN / PRESUPUESTO */
+    /* COTIZACIÓN */
     .quote-item {
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
@@ -761,7 +891,7 @@
       flex-shrink: 0;
     }
 
-    /* BARRA DE NAVEGACIÓN INFERIOR NATIVA iOS CON SAFE AREA */
+    /* BARRA INFERIOR FIJA iOS */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -771,7 +901,7 @@
       background: rgba(11, 17, 32, 0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-top: 1.5px solid rgba(212, 163, 40, 0.4);
+      border-top: 1.5px solid rgba(212, 175, 55, 0.45);
       padding-top: 8px;
       padding-bottom: calc(8px + var(--safe-bottom));
       padding-left: 12px;
@@ -797,8 +927,8 @@
     }
 
     .nav-tab.active {
-      background: rgba(212, 163, 40, 0.16);
-      color: #f8dfa0;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-300);
     }
 
     .nav-tab span {
@@ -823,15 +953,14 @@
       justify-content: center;
     }
 
-    /* TOAST DE CONFIRMACIÓN iOS */
     .ios-toast {
       position: fixed;
-      top: calc(84px + var(--safe-top));
+      top: calc(86px + var(--safe-top));
       left: 50%;
       transform: translateX(-50%);
       z-index: 100;
       background: var(--navy-950);
-      color: #f8dfa0;
+      color: var(--gold-300);
       border: 1.5px solid var(--gold-400);
       padding: 10px 18px;
       border-radius: 999px;
@@ -847,17 +976,16 @@
 </head>
 <body>
 
-  <!-- HEADER FIJO INSTITUCIONAL -->
+  <!-- HEADER INSTITUCIONAL -->
   <header class="app-header">
     <div class="header-top">
       <div class="brand-box">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18"/>
-            <path d="M5 7h14"/>
-            <path d="M5 7l-3 6h6l-3-6z"/>
-            <path d="M19 7l-3 6h6l-3-6z"/>
-            <path d="M8 21h8"/>
+        <!-- Emblema TREZE en Negro Carbón y Oro Metálico -->
+        <div class="treze-badge" aria-label="Emblema TREZE">
+          <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+            <path d="M22 16H78V28H56V62H44V28H22V16Z" fill="#D4AF37"/>
+            <path d="M34 38H72L50 64H74V75H32L54 49H34V38Z" fill="#F3D266"/>
+            <text x="50" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="2.5" fill="#D4AF37">TREZE</text>
           </svg>
         </div>
         <div>
@@ -874,7 +1002,7 @@
       </button>
     </div>
 
-    <!-- TASA BCV EDITABLE EN TIEMPO REAL -->
+    <!-- TASA BCV -->
     <div class="bcv-bar">
       <div class="bcv-label">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -890,41 +1018,79 @@
     </div>
   </header>
 
-  <!-- NOTIFICACIÓN FLOTANTE -->
   <div id="toast" class="ios-toast hidden" role="status"></div>
 
   <!-- ========================================================= -->
-  <!-- PESTAÑA 1: CALCULADORA RÁPIDA (COLUMNA ÚNICA iOS)         -->
+  <!-- PESTAÑA 1: CALCULADORA RÁPIDA CON DESPLEGABLE EN VIVO     -->
   <!-- ========================================================= -->
   <main id="tabCalculadora" class="main-container">
 
-    <!-- 1. BUSCADOR INSTANTÁNEO -->
     <div class="card">
-      <label for="inputSearch" class="section-label">1. Buscar Área, Diligencia o Actuación</label>
-      <div class="search-box">
-        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="text" id="inputSearch" class="search-input" placeholder="Ej: CICPC, audiencia, divorcio, amparo..." autocomplete="off" />
-        <button type="button" id="btnClearSearch" class="btn-clear-search hidden" aria-label="Borrar búsqueda">✕</button>
+      <label for="inputSearch" class="section-label">1. Buscar o Desplegar Actuación / Área</label>
+
+      <!-- BUSCADOR CON MENÚ DESPLEGABLE INTERACTIVO AL TOCAR -->
+      <div class="search-wrapper" id="searchWrapper">
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="inputSearch"
+            class="search-input"
+            placeholder="Toque aquí para desplegar o escriba (Ej: CICPC)..."
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <div class="search-actions-right">
+            <button type="button" id="btnClearSearch" class="btn-search-icon hidden" aria-label="Borrar búsqueda">✕</button>
+            <button type="button" id="btnToggleDropdown" class="btn-search-icon btn-dropdown-toggle" aria-label="Desplegar lista">▼</button>
+          </div>
+        </div>
+
+        <!-- LISTA DESPLEGABLE AUTOMÁTICA AL TOCAR O ESCRIBIR -->
+        <div id="autocompleteDropdown" class="autocomplete-dropdown hidden" role="listbox"></div>
       </div>
 
-      <!-- SELECTOR DE ÁREA JURÍDICA -->
-      <div style="margin-top: 12px;">
-        <label for="selectArea" class="section-label">Especialidad Jurídica (9 Áreas)</label>
-        <div class="select-wrap">
-          <select id="selectArea" class="select-native"></select>
-          <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
+      <!-- ACCESOS RÁPIDOS DE UN TOQUE -->
+      <div class="quick-chips" aria-label="Accesos rápidos">
+        <button type="button" class="chip-btn" data-chip="CICPC">CICPC / Citación</button>
+        <button type="button" class="chip-btn" data-chip="Audiencia">Audiencia</button>
+        <button type="button" class="chip-btn" data-chip="Divorcio">Divorcio</button>
+        <button type="button" class="chip-btn" data-chip="Amparo">Amparo</button>
+        <button type="button" class="chip-btn" data-chip="Consulta">Consulta</button>
+        <button type="button" class="chip-btn" data-chip="Contrato">Contrato</button>
+      </div>
+
+      <!-- SELECTORES NATIVOS SINCRONIZADOS (ÁREA + ACTUACIÓN) -->
+      <div class="select-group">
+        <div>
+          <label for="selectArea" class="section-label" style="margin-bottom: 4px;">Especialidad Jurídica (9 Áreas)</label>
+          <div class="select-wrap">
+            <select id="selectArea" class="select-native"></select>
+            <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <label for="selectActuacion" class="section-label" style="margin-bottom: 4px;">Actuación Específica del Área</label>
+          <div class="select-wrap">
+            <select id="selectActuacion" class="select-native"></select>
+            <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 2. MODALIDAD DE COBRO TÁCTIL -->
+    <!-- 2. MODALIDAD DE COBRO -->
     <div class="card">
-      <span class="section-label">2. Modalidad de Cobro</span>
+      <span class="section-label">2. Filtrar por Modalidad de Cobro</span>
       <div class="mod-grid" id="modButtons">
         <button type="button" class="mod-btn active" data-mod="TODOS">Todas</button>
         <button type="button" class="mod-btn" data-mod="CONSULTA">Por Consulta</button>
@@ -935,7 +1101,6 @@
         <button type="button" class="mod-btn" data-mod="CUANTIA" style="grid-column: span 2;">Por Cuantía Litigiosa (%)</button>
       </div>
 
-      <!-- PANEL ESPECIAL SI ELIGE CUANTÍA -->
       <div id="panelCuantia" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
         <label for="inputCuantia" class="section-label">Monto en Litigio / Cuantía (USD)</label>
         <input type="number" id="inputCuantia" class="search-input" style="padding-left: 14px;" placeholder="Ej: 15000" inputmode="decimal" min="0" step="100" />
@@ -945,11 +1110,10 @@
       </div>
     </div>
 
-    <!-- 3. PARÁMETROS DEL SERVICIO (CANTIDAD, COMPLEJIDAD, TRASLADO) -->
+    <!-- 3. PARÁMETROS DEL SERVICIO -->
     <div class="card">
-      <span class="section-label">3. Ajuste de Complejidad y Cantidad</span>
+      <span class="section-label">3. Ajuste de Cantidad y Complejidad</span>
       <div class="controls-row">
-        <!-- Stepper Cantidad -->
         <div class="stepper-box">
           <span class="stepper-label">Cantidad (Horas / Sesiones):</span>
           <div class="stepper-controls">
@@ -959,7 +1123,6 @@
           </div>
         </div>
 
-        <!-- Selector Complejidad -->
         <div>
           <label for="selectComplejidad" class="section-label" style="margin-bottom: 5px;">Nivel de Complejidad / Riesgo</label>
           <div class="select-wrap">
@@ -974,7 +1137,6 @@
           </div>
         </div>
 
-        <!-- Switch Traslado -->
         <label class="switch-row" for="checkTraslado">
           <div class="switch-text">
             <strong>Actuación fuera de sede (+20%)</strong>
@@ -988,12 +1150,12 @@
       </div>
     </div>
 
-    <!-- 4. RESULTADO INMEDIATO DE LA ACTUACIÓN SELECCIONADA -->
+    <!-- 4. RESULTADO INMEDIATO (MÍNIMO VS MÁXIMO) -->
     <section class="result-banner" aria-live="polite">
       <div class="result-header">
         <span id="resBadge" class="result-badge">Penal • Por Diligencia</span>
         <h2 id="resTitulo" class="result-title">Asistencia a Citación Policial (CICPC) o Fiscalía</h2>
-        <p id="resDetalle" class="result-sub">Art. 49.1 CRBV • Art. 127.3 COPP • Arancel FCAV</p>
+        <p id="resDetalle" class="result-sub">Comparecencia, escrito de nombramiento y tutela Art. 49.1 CRBV</p>
       </div>
 
       <div class="price-cards-stack">
@@ -1019,7 +1181,7 @@
       </button>
     </section>
 
-    <!-- 5. LISTA DE ACTUACIONES DEL ÁREA / BÚSQUEDA -->
+    <!-- 5. LISTA DE ACTUACIONES FILTRADAS -->
     <div>
       <span id="listaTitulo" class="section-label" style="margin-left: 4px;">Actuaciones Disponibles (Toque para calcular)</span>
       <div id="listaResultados" style="display: flex; flex-direction: column; gap: 10px;"></div>
@@ -1032,7 +1194,7 @@
   <!-- ========================================================= -->
   <section id="tabAreas" class="main-container hidden">
     <div class="card-navy">
-      <h2 style="font-size: 18px; font-weight: 800; color: #f8dfa0;">Catálogo Forense por Especialidad</h2>
+      <h2 style="font-size: 18px; font-weight: 800; color: var(--gold-300);">Catálogo Forense por Especialidad</h2>
       <p style="font-size: 13px; color: #cbd5e1; margin-top: 4px; line-height: 1.4;">
         Toque cualquier área jurídica para cargar sus honorarios mínimos y máximos en la calculadora.
       </p>
@@ -1041,7 +1203,7 @@
   </section>
 
   <!-- ========================================================= -->
-  <!-- PESTAÑA 3: COTIZACIÓN Y ENVÍO POR WHATSAPP                -->
+  <!-- PESTAÑA 3: COTIZACIÓN Y WHATSAPP                          -->
   <!-- ========================================================= -->
   <section id="tabCotizacion" class="main-container hidden">
     <div class="card">
@@ -1078,18 +1240,16 @@
       </div>
     </div>
 
-    <!-- LISTA DE ÍTEMS EN COTIZACIÓN -->
     <div id="cotItemsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
-    <!-- TOTALES -->
     <div class="card-navy">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <span style="font-size: 13px; color: #6ee7b7; font-weight: 700;">Total Piso Mínimo:</span>
         <strong id="cotTotalMin" style="font-size: 17px; color: #ffffff;">$ 0,00 / Bs. 0,00</strong>
       </div>
       <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.15);">
-        <span style="font-size: 13px; color: #f8dfa0; font-weight: 700;">Total Techo Máximo:</span>
-        <strong id="cotTotalMax" style="font-size: 18px; color: #f8dfa0;">$ 0,00 / Bs. 0,00</strong>
+        <span style="font-size: 13px; color: var(--gold-300); font-weight: 700;">Total Techo Máximo:</span>
+        <strong id="cotTotalMax" style="font-size: 18px; color: var(--gold-300);">$ 0,00 / Bs. 0,00</strong>
       </div>
 
       <button type="button" id="btnWhatsApp" class="btn-gold">
@@ -1109,9 +1269,7 @@
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- BARRA INFERIOR FIJA ESTILO APP NATIVA iOS                 -->
-  <!-- ========================================================= -->
+  <!-- BARRA INFERIOR FIJA iOS -->
   <nav class="bottom-nav" aria-label="Navegación principal">
     <button type="button" class="nav-tab active" data-tab="Calculadora">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -1145,9 +1303,6 @@
     </button>
   </nav>
 
-  <!-- ========================================================= -->
-  <!-- MOTOR JAVASCRIPT AUTOCONTENIDO CON RESPALDO EN MEMORIA    -->
-  <!-- ========================================================= -->
   <script>
     const AREAS_JURIDICAS = [
       {
@@ -1156,16 +1311,16 @@
         corto: 'Penal',
         baseLegal: 'Art. 49 CRBV • COPP • Ley Orgánica de Drogas • Arancel FCAV',
         items: [
-          { id: 'pen_dil_1', mod: 'DILIGENCIA', titulo: 'Asistencia a Citación Policial (CICPC) o Fiscalía', detalle: 'Comparecencia, escrito de nombramiento y tutela Art. 49.1 CRBV', min: 250, max: 600 },
-          { id: 'pen_con_1', mod: 'CONSULTA', titulo: 'Consulta Penal y Análisis de Actas / Riesgo', detalle: 'Evaluación estratégica de expediente y coartada', min: 60, max: 150 },
-          { id: 'pen_hor_1', mod: 'HORA', titulo: 'Hora de Estudio de Expediente / Entrevista Técnica', detalle: 'Revisión minuciosa de actuaciones policiales y fiscales', min: 60, max: 150 },
-          { id: 'pen_dil_2', mod: 'DILIGENCIA', titulo: 'Solicitud de Revisión de Medida / Entrega de Vehículo', detalle: 'Redacción, consignación y seguimiento ante Tribunal de Control', min: 250, max: 650 },
-          { id: 'pen_ses_1', mod: 'SESION', titulo: 'Audiencia de Presentación de Imputado (48h)', detalle: 'Defensa en flagrancia o por orden judicial de aprehensión', min: 450, max: 1200 },
-          { id: 'pen_ses_2', mod: 'SESION', titulo: 'Audiencia Preliminar (Fase Intermedia)', detalle: 'Control formal y material de acusación, excepciones y pruebas', min: 500, max: 1500 },
-          { id: 'pen_ses_3', mod: 'SESION', titulo: 'Sesión de Juicio Oral y Público (Por Audiencia)', detalle: 'Apertura, evacuación probatoria, interrogatorios o conclusiones', min: 350, max: 900 },
-          { id: 'pen_fas_1', mod: 'FASE', titulo: 'Fase Preparatoria / Investigación Completa', detalle: 'Desde actos iniciales CICPC/MP hasta acto conclusivo fiscal', min: 1000, max: 3000 },
-          { id: 'pen_fas_2', mod: 'FASE', titulo: 'Fase Intermedia y Juicio Oral Completo (1ra Instancia)', detalle: 'Sustanciación integral hasta sentencia definitiva', min: 1800, max: 5000 },
-          { id: 'pen_fas_3', mod: 'FASE', titulo: 'Recurso de Apelación / Casación Penal TSJ', detalle: 'Interposición y fundamentación ante Corte de Apelaciones o SCP-TSJ', min: 900, max: 2800 }
+          { id: 'pen_dil_1', mod: 'DILIGENCIA', titulo: 'Asistencia a Citación Policial (CICPC) o Fiscalía', detalle: 'Comparecencia, escrito de nombramiento y tutela Art. 49.1 CRBV', keywords: 'cicpc policia citacion declaracion entrevista drogas investigacion', min: 250, max: 600 },
+          { id: 'pen_con_1', mod: 'CONSULTA', titulo: 'Consulta Penal y Análisis de Actas / Riesgo', detalle: 'Evaluación estratégica de expediente, boleta CICPC y coartada', keywords: 'cicpc consulta penal riesgo boleta', min: 60, max: 150 },
+          { id: 'pen_hor_1', mod: 'HORA', titulo: 'Hora de Estudio de Expediente / Entrevista Técnica', detalle: 'Revisión minuciosa de actuaciones policiales (CICPC) y fiscales', keywords: 'cicpc hora expediente estudio entrevista', min: 60, max: 150 },
+          { id: 'pen_dil_2', mod: 'DILIGENCIA', titulo: 'Solicitud de Revisión de Medida / Entrega de Vehículo', detalle: 'Redacción, consignación y seguimiento ante Tribunal de Control', keywords: 'vehiculo carro moto medida cautelar libertad control', min: 250, max: 650 },
+          { id: 'pen_ses_1', mod: 'SESION', titulo: 'Audiencia de Presentación de Imputado (48h)', detalle: 'Defensa en flagrancia o por orden judicial de aprehensión', keywords: 'audiencia presentacion flagrancia detenido aprehension', min: 450, max: 1200 },
+          { id: 'pen_ses_2', mod: 'SESION', titulo: 'Audiencia Preliminar (Fase Intermedia)', detalle: 'Control formal y material de acusación, excepciones y pruebas', keywords: 'audiencia preliminar acusacion sobreseimiento', min: 500, max: 1500 },
+          { id: 'pen_ses_3', mod: 'SESION', titulo: 'Sesión de Juicio Oral y Público (Por Audiencia)', detalle: 'Apertura, evacuación probatoria, interrogatorios o conclusiones', keywords: 'audiencia juicio oral debate testigos', min: 350, max: 900 },
+          { id: 'pen_fas_1', mod: 'FASE', titulo: 'Fase Preparatoria / Investigación Completa (CICPC / MP)', detalle: 'Desde actos iniciales CICPC/Fiscalía hasta acto conclusivo fiscal', keywords: 'cicpc fase preparatoria investigacion fiscalia ministerio publico', min: 1000, max: 3000 },
+          { id: 'pen_fas_2', mod: 'FASE', titulo: 'Fase Intermedia y Juicio Oral Completo (1ra Instancia)', detalle: 'Sustanciación integral hasta sentencia definitiva', keywords: 'juicio completo primera instancia sentencia', min: 1800, max: 5000 },
+          { id: 'pen_fas_3', mod: 'FASE', titulo: 'Recurso de Apelación / Casación Penal TSJ', detalle: 'Interposición y fundamentación ante Corte de Apelaciones o SCP-TSJ', keywords: 'apelacion casacion tsj corte apelaciones', min: 900, max: 2800 }
         ]
       },
       {
@@ -1174,13 +1329,13 @@
         corto: 'Civil y Sucesoral',
         baseLegal: 'Código Civil • CPC • Ley Impuesto sobre Sucesiones',
         items: [
-          { id: 'civ_con_1', mod: 'CONSULTA', titulo: 'Consulta Civil / Sucesoral / Estudio de Títulos', detalle: 'Evaluación de contratos, obligaciones, daños o herencias', min: 50, max: 120 },
-          { id: 'civ_hor_1', mod: 'HORA', titulo: 'Hora de Negociación Extrajudicial / Mediación', detalle: 'Mesas de acuerdo transaccional entre partes', min: 50, max: 130 },
-          { id: 'civ_dil_1', mod: 'DILIGENCIA', titulo: 'Redacción y Visado de Contrato Civil / Poder', detalle: 'Elaboración de documento con visado INPREABOGADO', min: 90, max: 260 },
-          { id: 'civ_dil_2', mod: 'DILIGENCIA', titulo: 'Declaración Sucesoral ante SENIAT y Solvencia', detalle: 'Inventario de activos/pasivos y tramitación fiscal sucesoral', min: 250, max: 750 },
-          { id: 'civ_ses_1', mod: 'SESION', titulo: 'Audiencia de Mediación / Evacuación de Pruebas', detalle: 'Asistencia en actos orales o testimoniales civiles', min: 180, max: 450 },
-          { id: 'civ_fas_1', mod: 'FASE', titulo: 'Fase de Alegatos y Pruebas (Demanda / Contestación)', detalle: 'Libelo, contestación, promoción y evacuación probatoria', min: 550, max: 1600 },
-          { id: 'civ_fas_2', mod: 'FASE', titulo: 'Juicio Civil / Partición de Herencia Completo', detalle: 'Sustanciación integral en Primera Instancia hasta sentencia', min: 950, max: 2800 }
+          { id: 'civ_con_1', mod: 'CONSULTA', titulo: 'Consulta Civil / Sucesoral / Estudio de Títulos', detalle: 'Evaluación de contratos, obligaciones, daños o herencias', keywords: 'civil herencia sucesion contrato consulta', min: 50, max: 120 },
+          { id: 'civ_hor_1', mod: 'HORA', titulo: 'Hora de Negociación Extrajudicial / Mediación', detalle: 'Mesas de acuerdo transaccional entre partes', keywords: 'negociacion mediacion acuerdo', min: 50, max: 130 },
+          { id: 'civ_dil_1', mod: 'DILIGENCIA', titulo: 'Redacción y Visado de Contrato Civil / Poder', detalle: 'Elaboración de documento con visado INPREABOGADO', keywords: 'contrato poder visado documento notaria', min: 90, max: 260 },
+          { id: 'civ_dil_2', mod: 'DILIGENCIA', titulo: 'Declaración Sucesoral ante SENIAT y Solvencia', detalle: 'Inventario de activos/pasivos y tramitación fiscal sucesoral', keywords: 'sucesion herencia seniat declaracion sucesoral', min: 250, max: 750 },
+          { id: 'civ_ses_1', mod: 'SESION', titulo: 'Audiencia de Mediación / Evacuación de Pruebas', detalle: 'Asistencia en actos orales o testimoniales civiles', keywords: 'audiencia civil pruebas testigos', min: 180, max: 450 },
+          { id: 'civ_fas_1', mod: 'FASE', titulo: 'Fase de Alegatos y Pruebas (Demanda / Contestación)', detalle: 'Libelo, contestación, promoción y evacuación probatoria', keywords: 'demanda contestacion pruebas', min: 550, max: 1600 },
+          { id: 'civ_fas_2', mod: 'FASE', titulo: 'Juicio Civil / Partición de Herencia Completo', detalle: 'Sustanciación integral en Primera Instancia hasta sentencia', keywords: 'juicio civil particion herencia', min: 950, max: 2800 }
         ]
       },
       {
@@ -1189,11 +1344,11 @@
         corto: 'Inmobiliario',
         baseLegal: 'Ley Regularización Arrendamientos • Ley Registros y Notarías',
         items: [
-          { id: 'inm_con_1', mod: 'CONSULTA', titulo: 'Consulta Inmobiliaria / Arrendaticia / Condominio', detalle: 'Desalojos, opción compra-venta y propiedad horizontal', min: 50, max: 120 },
-          { id: 'inm_hor_1', mod: 'HORA', titulo: 'Hora de Auditoría Registral / Cadena Titulativa', detalle: 'Verificación de gravámenes y tracto en Registro Público', min: 60, max: 150 },
-          { id: 'inm_dil_1', mod: 'DILIGENCIA', titulo: 'Compra-Venta / Opción / Título Supletorio', detalle: 'Redacción, visado y asistencia en Notaría o Registro', min: 180, max: 550 },
-          { id: 'inm_ses_1', mod: 'SESION', titulo: 'Audiencia Conciliatoria SUNAVI (Previa a Desalojo)', detalle: 'Asistencia obligatoria en sede administrativa arrendaticia', min: 180, max: 420 },
-          { id: 'inm_fas_1', mod: 'FASE', titulo: 'Juicio de Desalojo / Interdicto / Resolución Contrato', detalle: 'Tramitación judicial completa hasta entrega material', min: 900, max: 2600 }
+          { id: 'inm_con_1', mod: 'CONSULTA', titulo: 'Consulta Inmobiliaria / Arrendaticia / Condominio', detalle: 'Desalojos, opción compra-venta y propiedad horizontal', keywords: 'inmueble alquiler arrendamiento condominio consulta', min: 50, max: 120 },
+          { id: 'inm_hor_1', mod: 'HORA', titulo: 'Hora de Auditoría Registral / Cadena Titulativa', detalle: 'Verificación de gravámenes y tracto en Registro Público', keywords: 'registro publico propiedad gravamen hipoteca', min: 60, max: 150 },
+          { id: 'inm_dil_1', mod: 'DILIGENCIA', titulo: 'Contrato Compra-Venta / Opción / Título Supletorio', detalle: 'Redacción, visado y asistencia en Notaría o Registro', keywords: 'contrato compra venta casa apartamento terreno titulo supletorio', min: 180, max: 550 },
+          { id: 'inm_ses_1', mod: 'SESION', titulo: 'Audiencia Conciliatoria SUNAVI (Previa a Desalojo)', detalle: 'Asistencia obligatoria en sede administrativa arrendaticia', keywords: 'audiencia sunavi desalojo alquiler', min: 180, max: 420 },
+          { id: 'inm_fas_1', mod: 'FASE', titulo: 'Juicio de Desalojo / Interdicto / Resolución Contrato', detalle: 'Tramitación judicial completa hasta entrega material', keywords: 'desalojo interdicto contrato', min: 900, max: 2600 }
         ]
       },
       {
@@ -1202,12 +1357,12 @@
         corto: 'Mercantil',
         baseLegal: 'Código de Comercio • SAREN • Reglamento Honorarios FCAV',
         items: [
-          { id: 'mer_con_1', mod: 'CONSULTA', titulo: 'Consulta Corporativa / Societaria / Títulos Valores', detalle: 'Asesoría empresarial, letras de cambio, pagarés y contratos', min: 60, max: 150 },
-          { id: 'mer_hor_1', mod: 'HORA', titulo: 'Hora de Asesoría Corporativa / Due Diligence', detalle: 'Revisión legal de operaciones mercantiles y estatutos', min: 70, max: 180 },
-          { id: 'mer_dil_1', mod: 'DILIGENCIA', titulo: 'Constitución de Compañía Anónima (C.A.) / Firma Personal', detalle: 'Acta constitutiva, visado y gestión ante Registro Mercantil', min: 250, max: 650 },
-          { id: 'mer_dil_2', mod: 'DILIGENCIA', titulo: 'Acta de Asamblea (Aumento Capital / Venta Acciones)', detalle: 'Redacción, visado y protocolización mercantil', min: 180, max: 480 },
-          { id: 'mer_ses_1', mod: 'SESION', titulo: 'Audiencia de Cobro de Bolívares / Intimación', detalle: 'Actuación en procedimientos ejecutivos mercantiles', min: 220, max: 550 },
-          { id: 'mer_fas_1', mod: 'FASE', titulo: 'Juicio Mercantil / Ejecución de Garantías Completo', detalle: 'Sustanciación integral en jurisdicción mercantil', min: 1000, max: 3200 }
+          { id: 'mer_con_1', mod: 'CONSULTA', titulo: 'Consulta Corporativa / Societaria / Títulos Valores', detalle: 'Asesoría empresarial, letras de cambio, pagarés y contratos', keywords: 'empresa compañia letra cambio pagare consulta', min: 60, max: 150 },
+          { id: 'mer_hor_1', mod: 'HORA', titulo: 'Hora de Asesoría Corporativa / Due Diligence', detalle: 'Revisión legal de operaciones mercantiles y estatutos', keywords: 'empresa estatutos auditoria mercantil', min: 70, max: 180 },
+          { id: 'mer_dil_1', mod: 'DILIGENCIA', titulo: 'Constitución de Compañía Anónima (C.A.) / Firma Personal', detalle: 'Acta constitutiva, visado y gestión ante Registro Mercantil', keywords: 'registro mercantil compañia anonima firma personal saren', min: 250, max: 650 },
+          { id: 'mer_dil_2', mod: 'DILIGENCIA', titulo: 'Acta de Asamblea (Aumento Capital / Venta Acciones)', detalle: 'Redacción, visado y protocolización mercantil', keywords: 'asamblea acciones capital junta directiva', min: 180, max: 480 },
+          { id: 'mer_ses_1', mod: 'SESION', titulo: 'Audiencia de Cobro de Bolívares / Intimación', detalle: 'Actuación en procedimientos ejecutivos mercantiles', keywords: 'audiencia cobro deuda intimacion', min: 220, max: 550 },
+          { id: 'mer_fas_1', mod: 'FASE', titulo: 'Juicio Mercantil / Ejecución de Garantías Completo', detalle: 'Sustanciación integral en jurisdicción mercantil', keywords: 'juicio mercantil ejecucion hipoteca', min: 1000, max: 3200 }
         ]
       },
       {
@@ -1216,12 +1371,12 @@
         corto: 'Laboral',
         baseLegal: 'LOTTT • LOPT • LOPCYMAT • Arancel FCAV',
         items: [
-          { id: 'lab_con_1', mod: 'CONSULTA', titulo: 'Consulta Laboral y Cálculo de Prestaciones Sociales', detalle: 'Liquidación, despido injustificado, utilidades e intereses', min: 45, max: 110 },
-          { id: 'lab_hor_1', mod: 'HORA', titulo: 'Hora de Auditoría Laboral Preventiva Empresarial', detalle: 'Revisión de contratos laborales, nómina y expedientes', min: 55, max: 130 },
-          { id: 'lab_dil_1', mod: 'DILIGENCIA', titulo: 'Trámite ante Inspectoría del Trabajo (Reenganche)', detalle: 'Escritos, notificaciones y seguimiento administrativo', min: 130, max: 320 },
-          { id: 'lab_ses_1', mod: 'SESION', titulo: 'Audiencia Preliminar de Mediación (Sustanciación)', detalle: 'Comparecencia ante Juez de Sustanciación y Mediación', min: 180, max: 450 },
-          { id: 'lab_ses_2', mod: 'SESION', titulo: 'Audiencia de Juicio Laboral', detalle: 'Debate oral probatorio ante Juez de Juicio del Trabajo', min: 280, max: 700 },
-          { id: 'lab_fas_1', mod: 'FASE', titulo: 'Proceso Laboral Completo (1ra y 2da Instancia)', detalle: 'Desde demanda/contestación hasta sentencia y ejecución', min: 750, max: 2200 }
+          { id: 'lab_con_1', mod: 'CONSULTA', titulo: 'Consulta Laboral y Cálculo de Prestaciones Sociales', detalle: 'Liquidación, despido injustificado, utilidades e intereses', keywords: 'prestaciones liquidacion despido trabajo consulta', min: 45, max: 110 },
+          { id: 'lab_hor_1', mod: 'HORA', titulo: 'Hora de Auditoría Laboral Preventiva Empresarial', detalle: 'Revisión de contratos laborales, nómina y expedientes', keywords: 'contrato trabajo nomina laboral', min: 55, max: 130 },
+          { id: 'lab_dil_1', mod: 'DILIGENCIA', titulo: 'Trámite ante Inspectoría del Trabajo (Reenganche)', detalle: 'Escritos, notificaciones y seguimiento administrativo', keywords: 'inspectoria trabajo reenganche despido', min: 130, max: 320 },
+          { id: 'lab_ses_1', mod: 'SESION', titulo: 'Audiencia Preliminar de Mediación (Sustanciación)', detalle: 'Comparecencia ante Juez de Sustanciación y Mediación', keywords: 'audiencia laboral mediacion', min: 180, max: 450 },
+          { id: 'lab_ses_2', mod: 'SESION', titulo: 'Audiencia de Juicio Laboral', detalle: 'Debate oral probatorio ante Juez de Juicio del Trabajo', keywords: 'audiencia juicio laboral', min: 280, max: 700 },
+          { id: 'lab_fas_1', mod: 'FASE', titulo: 'Proceso Laboral Completo (1ra y 2da Instancia)', detalle: 'Desde demanda/contestación hasta sentencia y ejecución', keywords: 'juicio laboral completo', min: 750, max: 2200 }
         ]
       },
       {
@@ -1230,12 +1385,12 @@
         corto: 'Constitucional / Admin',
         baseLegal: 'Arts. 26, 27, 49 CRBV • Ley Orgánica Amparo • LOJCA • COT',
         items: [
-          { id: 'con_con_1', mod: 'CONSULTA', titulo: 'Consulta Urgente Constitucional / Administrativa / Fiscal', detalle: 'Evaluación de violación de derechos o reparos fiscales', min: 75, max: 180 },
-          { id: 'con_hor_1', mod: 'HORA', titulo: 'Hora de Investigación Jurisprudencial Sala Constitucional', detalle: 'Análisis de sentencias vinculantes TSJ', min: 75, max: 180 },
-          { id: 'con_dil_1', mod: 'DILIGENCIA', titulo: 'Acción de Amparo Constitucional / Habeas Corpus', detalle: 'Redacción urgente, consignación y medida cautelar innominada', min: 400, max: 1100 },
-          { id: 'con_dil_2', mod: 'DILIGENCIA', titulo: 'Recurso Jerárquico / Reconsideración Administrativa (LOPA)', detalle: 'Impugnación de multas, cierres o actos administrativos', min: 250, max: 700 },
-          { id: 'con_ses_1', mod: 'SESION', titulo: 'Audiencia Constitucional Oral y Pública', detalle: 'Exposición oral de agravios constitucionales y réplica', min: 450, max: 1200 },
-          { id: 'con_fas_1', mod: 'FASE', titulo: 'Demanda Contencioso Administrativa / Amparo Integral', detalle: 'Sustanciación completa hasta sentencia definitiva', min: 1150, max: 3400 }
+          { id: 'con_con_1', mod: 'CONSULTA', titulo: 'Consulta Urgente Constitucional / Administrativa / Fiscal', detalle: 'Evaluación de violación de derechos o reparos fiscales', keywords: 'amparo constitucional multa seniat consulta', min: 75, max: 180 },
+          { id: 'con_hor_1', mod: 'HORA', titulo: 'Hora de Investigación Jurisprudencial Sala Constitucional', detalle: 'Análisis de sentencias vinculantes TSJ', keywords: 'jurisprudencia tsj sala constitucional', min: 75, max: 180 },
+          { id: 'con_dil_1', mod: 'DILIGENCIA', titulo: 'Acción de Amparo Constitucional / Habeas Corpus', detalle: 'Redacción urgente, consignación y medida cautelar innominada', keywords: 'amparo habeas corpus libertad tutela cicpc detencion arbitraria', min: 400, max: 1100 },
+          { id: 'con_dil_2', mod: 'DILIGENCIA', titulo: 'Recurso Jerárquico / Reconsideración Administrativa (LOPA)', detalle: 'Impugnación de multas, cierres o actos administrativos', keywords: 'recurso administrativo multa cierre alcaldia seniat', min: 250, max: 700 },
+          { id: 'con_ses_1', mod: 'SESION', titulo: 'Audiencia Constitucional Oral y Pública', detalle: 'Exposición oral de agravios constitucionales y réplica', keywords: 'audiencia constitucional amparo', min: 450, max: 1200 },
+          { id: 'con_fas_1', mod: 'FASE', titulo: 'Demanda Contencioso Administrativa / Amparo Integral', detalle: 'Sustanciación completa hasta sentencia definitiva', keywords: 'contencioso administrativo nulidad', min: 1150, max: 3400 }
         ]
       },
       {
@@ -1244,12 +1399,12 @@
         corto: 'Familia / LOPNNA',
         baseLegal: 'LOPNNA • Código Civil • Doctrina Sala Constitucional',
         items: [
-          { id: 'fam_con_1', mod: 'CONSULTA', titulo: 'Consulta Familiar / Divorcio / Protección LOPNNA', detalle: 'Manutención, régimen de convivencia familiar y patria potestad', min: 45, max: 110 },
-          { id: 'fam_hor_1', mod: 'HORA', titulo: 'Hora de Mediación Familiar / Convenio Parental', detalle: 'Redacción de acuerdos sobre custodia y manutención', min: 50, max: 120 },
-          { id: 'fam_dil_1', mod: 'DILIGENCIA', titulo: 'Autorización de Viaje NNA / Curatela / Justificativo', detalle: 'Tramitación ante Consejo de Protección o Tribunal LOPNNA', min: 100, max: 250 },
-          { id: 'fam_ses_1', mod: 'SESION', titulo: 'Audiencia de Mediación o Juicio LOPNNA', detalle: 'Comparecencia en obligación de manutención o convivencia', min: 180, max: 450 },
-          { id: 'fam_fas_1', mod: 'FASE', titulo: 'Divorcio Mutuo Acuerdo / Desafecto (185-A)', detalle: 'Tramitación completa hasta sentencia firme e inserción', min: 350, max: 900 },
-          { id: 'fam_fas_2', mod: 'FASE', titulo: 'Divorcio Contencioso / Liquidación Comunidad Conyugal', detalle: 'Litigio completo de disolución y partición patrimonial', min: 800, max: 2400 }
+          { id: 'fam_con_1', mod: 'CONSULTA', titulo: 'Consulta Familiar / Divorcio / Protección LOPNNA', detalle: 'Manutención, régimen de convivencia familiar y patria potestad', keywords: 'divorcio familia manutencion hijos lopnna consulta', min: 45, max: 110 },
+          { id: 'fam_hor_1', mod: 'HORA', titulo: 'Hora de Mediación Familiar / Convenio Parental', detalle: 'Redacción de acuerdos sobre custodia y manutención', keywords: 'mediacion custodia manutencion', min: 50, max: 120 },
+          { id: 'fam_dil_1', mod: 'DILIGENCIA', titulo: 'Autorización de Viaje NNA / Curatela / Justificativo', detalle: 'Tramitación ante Consejo de Protección o Tribunal LOPNNA', keywords: 'permiso viaje menor lopnna', min: 100, max: 250 },
+          { id: 'fam_ses_1', mod: 'SESION', titulo: 'Audiencia de Mediación o Juicio LOPNNA', detalle: 'Comparecencia en obligación de manutención o convivencia', keywords: 'audiencia lopnna manutencion', min: 180, max: 450 },
+          { id: 'fam_fas_1', mod: 'FASE', titulo: 'Divorcio Mutuo Acuerdo / Desafecto (185-A)', detalle: 'Tramitación completa hasta sentencia firme e inserción', keywords: 'divorcio mutuo acuerdo desafecto 185a', min: 350, max: 900 },
+          { id: 'fam_fas_2', mod: 'FASE', titulo: 'Divorcio Contencioso / Liquidación Comunidad Conyugal', detalle: 'Litigio completo de disolución y partición patrimonial', keywords: 'divorcio contencioso bienes particion', min: 800, max: 2400 }
         ]
       },
       {
@@ -1258,11 +1413,11 @@
         corto: 'Tránsito',
         baseLegal: 'Ley de Transporte Terrestre • Código Civil • CPC',
         items: [
-          { id: 'tra_con_1', mod: 'CONSULTA', titulo: 'Consulta de Accidente de Tránsito / Responsabilidad Civil', detalle: 'Análisis de croquis, experticias INTT y pólizas de seguro', min: 50, max: 120 },
-          { id: 'tra_hor_1', mod: 'HORA', titulo: 'Hora de Negociación con Aseguradoras / Terceros', detalle: 'Gestión extrajudicial de indemnización por daños materiales', min: 55, max: 130 },
-          { id: 'tra_dil_1', mod: 'DILIGENCIA', titulo: 'Trámite ante INTT / Liberación de Vehículo Retenido', detalle: 'Diligencias administrativas y fiscales por accidente', min: 180, max: 450 },
-          { id: 'tra_ses_1', mod: 'SESION', titulo: 'Audiencia Oral en Procedimiento de Tránsito', detalle: 'Debate probatorio y evacuación de expertos', min: 220, max: 550 },
-          { id: 'tra_fas_1', mod: 'FASE', titulo: 'Juicio de Responsabilidad Civil por Accidente Tránsito', detalle: 'Demanda de daños y perjuicios hasta sentencia definitiva', min: 850, max: 2400 }
+          { id: 'tra_con_1', mod: 'CONSULTA', titulo: 'Consulta de Accidente de Tránsito / Responsabilidad Civil', detalle: 'Análisis de croquis, experticias INTT y pólizas de seguro', keywords: 'choque accidente transito vehiculo seguro consulta', min: 50, max: 120 },
+          { id: 'tra_hor_1', mod: 'HORA', titulo: 'Hora de Negociación con Aseguradoras / Terceros', detalle: 'Gestión extrajudicial de indemnización por daños materiales', keywords: 'seguro indemnizacion choque', min: 55, max: 130 },
+          { id: 'tra_dil_1', mod: 'DILIGENCIA', titulo: 'Trámite ante INTT / Liberación de Vehículo Retenido', detalle: 'Diligencias administrativas y fiscales por accidente', keywords: 'intt vehiculo retenido choque', min: 180, max: 450 },
+          { id: 'tra_ses_1', mod: 'SESION', titulo: 'Audiencia Oral en Procedimiento de Tránsito', detalle: 'Debate probatorio y evacuación de expertos', keywords: 'audiencia transito', min: 220, max: 550 },
+          { id: 'tra_fas_1', mod: 'FASE', titulo: 'Juicio de Responsabilidad Civil por Accidente Tránsito', detalle: 'Demanda de daños y perjuicios hasta sentencia definitiva', keywords: 'juicio transito daños perjuicios', min: 850, max: 2400 }
         ]
       },
       {
@@ -1271,16 +1426,15 @@
         corto: 'Aduanero y Marítimo',
         baseLegal: 'Ley Orgánica de Aduanas • Ley General de Marinas • Puerto Libre',
         items: [
-          { id: 'adu_con_1', mod: 'CONSULTA', titulo: 'Consulta Aduanera / Marítima / Régimen Puerto Libre', detalle: 'Retención de mercancías, buques, multas aduaneras y zarpes', min: 70, max: 180 },
-          { id: 'adu_hor_1', mod: 'HORA', titulo: 'Hora de Asesoría Portuaria / Siniestros Marítimos', detalle: 'Asistencia a armadores, capitanes, agentes navieros o importadores', min: 80, max: 200 },
-          { id: 'adu_dil_1', mod: 'DILIGENCIA', titulo: 'Trámite ante Aduana Principal / INEA / Capitanía Puerto', detalle: 'Recursos aduaneros, abanderamiento y liberación de carga', min: 240, max: 650 },
-          { id: 'adu_ses_1', mod: 'SESION', titulo: 'Audiencia en Tribunal Marítimo / Embargo de Buque', detalle: 'Actuación urgente en jurisdicción especial marítima', min: 450, max: 1200 },
-          { id: 'adu_fas_1', mod: 'FASE', titulo: 'Procedimiento Marítimo o Contencioso Aduanero Integral', detalle: 'Sustanciación completa hasta sentencia definitiva', min: 1400, max: 4000 }
+          { id: 'adu_con_1', mod: 'CONSULTA', titulo: 'Consulta Aduanera / Marítima / Régimen Puerto Libre', detalle: 'Retención de mercancías, buques, multas aduaneras y zarpes', keywords: 'aduana barco lancha puerto libre mercancia consulta', min: 70, max: 180 },
+          { id: 'adu_hor_1', mod: 'HORA', titulo: 'Hora de Asesoría Portuaria / Siniestros Marítimos', detalle: 'Asistencia a armadores, capitanes, agentes navieros o importadores', keywords: 'maritimo puerto buque capitan', min: 80, max: 200 },
+          { id: 'adu_dil_1', mod: 'DILIGENCIA', titulo: 'Trámite ante Aduana Principal / INEA / Capitanía Puerto', detalle: 'Recursos aduaneros, abanderamiento y liberación de carga', keywords: 'inea capitania puerto aduana carga', min: 240, max: 650 },
+          { id: 'adu_ses_1', mod: 'SESION', titulo: 'Audiencia en Tribunal Marítimo / Embargo de Buque', detalle: 'Actuación urgente en jurisdicción especial marítima', keywords: 'audiencia maritimo embargo buque', min: 450, max: 1200 },
+          { id: 'adu_fas_1', mod: 'FASE', titulo: 'Procedimiento Marítimo o Contencioso Aduanero Integral', detalle: 'Sustanciación completa hasta sentencia definitiva', keywords: 'juicio maritimo aduanero', min: 1400, max: 4000 }
         ]
       }
     ];
 
-    // Estado en memoria RAM (garantiza funcionamiento 100% fluido en iOS file://)
     let appState = {
       tasaBCV: 54.80,
       areaId: 'PENAL',
@@ -1295,18 +1449,15 @@
       cotizacion: []
     };
 
-    const STORAGE_KEY = 'ejzp_ios_honorarios_v2';
+    const STORAGE_KEY = 'treze_ejzp_honorarios_v3';
 
-    // Persistencia segura con fallback automático a memoria si iOS bloquea localStorage
     function guardarEstadoSeguro() {
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
           tasaBCV: appState.tasaBCV,
           cotizacion: appState.cotizacion
         }));
-      } catch (err) {
-        // Respaldo silencioso en memoria RAM para Safari file://
-      }
+      } catch (err) {}
     }
 
     function cargarEstadoSeguro() {
@@ -1317,12 +1468,20 @@
           if (parsed.tasaBCV && parsed.tasaBCV > 0) appState.tasaBCV = parsed.tasaBCV;
           if (Array.isArray(parsed.cotizacion)) appState.cotizacion = parsed.cotizacion;
         }
-      } catch (err) {
-        // Ignorar si Safari restringe storage en vista previa local
-      }
+      } catch (err) {}
     }
 
-    // Formateadores numéricos
+    // Normalizador insensible a mayúsculas, acentos y espacios extras
+    function normalizarTexto(txt) {
+      return String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function fmtUSD(val) {
       return '$ ' + Number(val || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
@@ -1344,21 +1503,107 @@
       return nombres[mod] || mod;
     }
 
-    // Cálculo progresivo por cuantía litigiosa (escala escalonada forense)
+    // Buscar coincidencias globales en todas las áreas y palabras clave
+    function buscarCoincidenciasGlobales(textoBusqueda) {
+      const queryNorm = normalizarTexto(textoBusqueda);
+      const tokens = queryNorm ? queryNorm.split(' ') : [];
+      const resultados = [];
+
+      AREAS_JURIDICAS.forEach(area => {
+        area.items.forEach(it => {
+          if (tokens.length === 0) {
+            resultados.push({ item: it, areaId: area.id, areaNombre: area.corto, areaFull: area.nombre });
+            return;
+          }
+          const corpus = normalizarTexto(
+            `${area.nombre} ${area.corto} ${area.baseLegal} ${it.titulo} ${it.detalle} ${it.keywords || ''} ${nombreModalidad(it.mod)}`
+          );
+          const coincideTodo = tokens.every(tok => corpus.includes(tok));
+          if (coincideTodo) {
+            resultados.push({ item: it, areaId: area.id, areaNombre: area.corto, areaFull: area.nombre });
+          }
+        });
+      });
+
+      return resultados;
+    }
+
+    // Desplegable táctil automático debajo del buscador
+    function abrirDropdownBusqueda() {
+      const dd = document.getElementById('autocompleteDropdown');
+      const coincidencias = buscarCoincidenciasGlobales(appState.busqueda);
+
+      if (coincidencias.length === 0) {
+        dd.innerHTML = `
+          <div class="dropdown-header-bar">
+            <span>0 coincidencias</span>
+            <button type="button" class="dropdown-close-btn" onclick="cerrarDropdownBusqueda()">Cerrar ✕</button>
+          </div>
+          <div style="padding: 14px; font-size: 13px; color: #475569; text-align: center;">
+            No se halló "${appState.busqueda}". Pruebe tocar uno de los botones rápidos abajo (CICPC, Audiencia, Divorcio, Amparo).
+          </div>
+        `;
+      } else {
+        const headerLabel = appState.busqueda.trim()
+          ? `${coincidencias.length} coincidencia(s) encontradas`
+          : `Catálogo completo (${coincidencias.length} actuaciones) — Toque para elegir`;
+
+        dd.innerHTML = `
+          <div class="dropdown-header-bar">
+            <span>${headerLabel}</span>
+            <button type="button" class="dropdown-close-btn" onclick="cerrarDropdownBusqueda()">Cerrar ✕</button>
+          </div>
+          ${coincidencias.map(entry => {
+            const isSel = appState.itemSeleccionado && appState.itemSeleccionado.id === entry.item.id;
+            return `
+              <button type="button" class="dropdown-option ${isSel ? 'is-active' : ''}" onclick="seleccionarDesdeDropdown('${entry.areaId}', '${entry.item.id}')">
+                <div class="dropdown-opt-top">
+                  <span class="dropdown-opt-area">${entry.areaNombre} • ${nombreModalidad(entry.item.mod)}</span>
+                  <span class="dropdown-opt-price">${fmtUSD(entry.item.min)} – ${fmtUSD(entry.item.max)}</span>
+                </div>
+                <div class="dropdown-opt-title">${entry.item.titulo}</div>
+              </button>
+            `;
+          }).join('')}
+        `;
+      }
+
+      dd.classList.remove('hidden');
+    }
+
+    function cerrarDropdownBusqueda() {
+      document.getElementById('autocompleteDropdown').classList.add('hidden');
+    }
+
+    function seleccionarDesdeDropdown(areaId, itemId) {
+      const areaObj = AREAS_JURIDICAS.find(a => a.id === areaId);
+      if (!areaObj) return;
+      const itemObj = areaObj.items.find(i => i.id === itemId);
+      if (!itemObj) return;
+
+      appState.areaId = areaId;
+      appState.itemSeleccionado = itemObj;
+      appState.itemAreaNombre = areaObj.corto;
+      appState.modalidad = 'TODOS';
+
+      document.getElementById('selectArea').value = areaId;
+      renderSelectActuacionesDelArea();
+      document.getElementById('selectActuacion').value = itemId;
+      actualizarBotonesModalidad();
+      cerrarDropdownBusqueda();
+      actualizarPanelResultado();
+      renderListaActuaciones();
+      mostrarToast('Actuación seleccionada');
+    }
+
     function calcularPorCuantia(montoUSD) {
       const m = Number(montoUSD) || 0;
       if (m <= 0) return { min: 0, max: 0, pctText: 'Ingrese monto' };
-      let pctMin = 0.10;
-      let pctMax = 0.20;
-      if (m <= 5000) {
-        pctMin = 0.15; pctMax = 0.25;
-      } else if (m <= 25000) {
-        pctMin = 0.12; pctMax = 0.20;
-      } else if (m <= 100000) {
-        pctMin = 0.08; pctMax = 0.15;
-      } else {
-        pctMin = 0.05; pctMax = 0.12;
-      }
+      let pctMin = 0.10, pctMax = 0.20;
+      if (m <= 5000) { pctMin = 0.15; pctMax = 0.25; }
+      else if (m <= 25000) { pctMin = 0.12; pctMax = 0.20; }
+      else if (m <= 100000) { pctMin = 0.08; pctMax = 0.15; }
+      else { pctMin = 0.05; pctMax = 0.12; }
       return {
         min: m * pctMin,
         max: m * pctMax,
@@ -1366,7 +1611,6 @@
       };
     }
 
-    // Obtener valores finales con cantidad, complejidad y traslado
     function calcularHonorariosFinales() {
       let factor = Number(appState.complejidad) || 1.0;
       if (appState.traslado) factor *= 1.20;
@@ -1404,13 +1648,27 @@
       document.getElementById('resMaxVES').textContent = `${fmtVES(calc.maxUSD)} (Tasa BCV)`;
     }
 
-    // Poblar selector de áreas y catálogo
     function renderSelectAreas() {
       const sel = document.getElementById('selectArea');
       sel.innerHTML = AREAS_JURIDICAS.map(a =>
         `<option value="${a.id}">${a.nombre}</option>`
       ).join('');
       sel.value = appState.areaId;
+    }
+
+    function renderSelectActuacionesDelArea() {
+      const areaObj = AREAS_JURIDICAS.find(a => a.id === appState.areaId) || AREAS_JURIDICAS[0];
+      const selAct = document.getElementById('selectActuacion');
+      selAct.innerHTML = areaObj.items.map(it =>
+        `<option value="${it.id}">${it.titulo} (${fmtUSD(it.min)} – ${fmtUSD(it.max)})</option>`
+      ).join('');
+      if (appState.itemSeleccionado && areaObj.items.some(i => i.id === appState.itemSeleccionado.id)) {
+        selAct.value = appState.itemSeleccionado.id;
+      } else {
+        appState.itemSeleccionado = areaObj.items[0];
+        appState.itemAreaNombre = areaObj.corto;
+        selAct.value = areaObj.items[0].id;
+      }
     }
 
     function renderCatalogoAreas() {
@@ -1445,12 +1703,8 @@
       document.getElementById('inputSearch').value = '';
       document.getElementById('btnClearSearch').classList.add('hidden');
       document.getElementById('selectArea').value = areaId;
+      renderSelectActuacionesDelArea();
       actualizarBotonesModalidad();
-      const areaObj = AREAS_JURIDICAS.find(a => a.id === areaId);
-      if (areaObj && areaObj.items.length > 0) {
-        appState.itemSeleccionado = areaObj.items[0];
-        appState.itemAreaNombre = areaObj.corto;
-      }
       cambiarPestana('Calculadora');
       renderListaActuaciones();
       actualizarPanelResultado();
@@ -1463,28 +1717,17 @@
       document.getElementById('panelCuantia').classList.toggle('hidden', appState.modalidad !== 'CUANTIA');
     }
 
-    // Filtrado en tiempo real por búsqueda o área
     function renderListaActuaciones() {
-      const q = appState.busqueda.trim().toLowerCase();
+      const q = appState.busqueda.trim();
       let filtrados = [];
 
       if (q.length > 0) {
-        document.getElementById('listaTitulo').textContent = `Resultados para "${appState.busqueda}" (Todas las áreas)`;
-        AREAS_JURIDICAS.forEach(area => {
-          const matchArea = area.nombre.toLowerCase().includes(q) || area.corto.toLowerCase().includes(q);
-          area.items.forEach(it => {
-            const matchItem = it.titulo.toLowerCase().includes(q) ||
-                              it.detalle.toLowerCase().includes(q) ||
-                              nombreModalidad(it.mod).toLowerCase().includes(q);
-            if (matchArea || matchItem) {
-              filtrados.push({ item: it, areaNombre: area.corto });
-            }
-          });
-        });
+        filtrados = buscarCoincidenciasGlobales(q);
+        document.getElementById('listaTitulo').textContent = `Resultados para "${q}" (${filtrados.length})`;
       } else {
         const areaObj = AREAS_JURIDICAS.find(a => a.id === appState.areaId) || AREAS_JURIDICAS[0];
         document.getElementById('listaTitulo').textContent = `Actuaciones en ${areaObj.corto}`;
-        filtrados = areaObj.items.map(it => ({ item: it, areaNombre: areaObj.corto }));
+        filtrados = areaObj.items.map(it => ({ item: it, areaId: areaObj.id, areaNombre: areaObj.corto }));
       }
 
       if (appState.modalidad !== 'TODOS' && appState.modalidad !== 'CUANTIA') {
@@ -1494,10 +1737,10 @@
       const cont = document.getElementById('listaResultados');
       if (filtrados.length === 0) {
         cont.innerHTML = `
-          <div class="card" style="text-align: center; padding: 24px 16px;">
-            <strong style="display: block; font-size: 15px; color: #0f172a;">Sin coincidencias exactas</strong>
+          <div class="card" style="text-align: center; padding: 20px 16px;">
+            <strong style="display: block; font-size: 15px; color: #0f172a;">Sin coincidencias para "${q}"</strong>
             <span style="font-size: 13px; color: #64748b; display: block; margin-top: 4px;">
-              Pruebe buscar "CICPC", "audiencia", "divorcio", "contrato" o toque "Todas" en Modalidad.
+              Toque uno de los botones rápidos arriba (CICPC / Citación, Audiencia, Divorcio, Amparo).
             </span>
           </div>
         `;
@@ -1508,7 +1751,7 @@
       if (appState.traslado) factor *= 1.20;
       const cant = Number(appState.cantidad) || 1;
 
-      cont.innerHTML = filtrados.map(({ item, areaNombre }) => {
+      cont.innerHTML = filtrados.map(({ item, areaId, areaNombre }) => {
         const isSel = appState.itemSeleccionado && appState.itemSeleccionado.id === item.id;
         const minC = item.min * cant * factor;
         const maxC = item.max * cant * factor;
@@ -1533,7 +1776,7 @@
               </div>
             </div>
             <div class="item-actions">
-              <button type="button" class="btn-item-select" onclick="elegirActuacion('${item.id}', '${areaNombre.replace(/'/g, "\\'")}')">
+              <button type="button" class="btn-item-select" onclick="elegirActuacion('${areaId}', '${item.id}')">
                 ${isSel ? '✓ Seleccionada' : 'Calcular Esta'}
               </button>
               <button type="button" class="btn-item-add" onclick="agregarDirectoPorId('${item.id}', '${areaNombre.replace(/'/g, "\\'")}')">
@@ -1545,26 +1788,17 @@
       }).join('');
     }
 
+    function elegirActuacion(areaId, itemId) {
+      seleccionarDesdeDropdown(areaId, itemId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function buscarItemPorId(id) {
       for (const area of AREAS_JURIDICAS) {
         const found = area.items.find(i => i.id === id);
         if (found) return { item: found, areaNombre: area.corto };
       }
       return null;
-    }
-
-    function elegirActuacion(id, areaNombre) {
-      const res = buscarItemPorId(id);
-      if (!res) return;
-      if (appState.modalidad === 'CUANTIA') {
-        appState.modalidad = 'TODOS';
-        actualizarBotonesModalidad();
-      }
-      appState.itemSeleccionado = res.item;
-      appState.itemAreaNombre = areaNombre;
-      actualizarPanelResultado();
-      renderListaActuaciones();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function agregarDirectoPorId(id, areaNombre) {
@@ -1587,7 +1821,6 @@
       mostrarToast('Agregado al presupuesto');
     }
 
-    // Renderizar Cotización
     function renderCotizacion() {
       const badge = document.getElementById('navBadge');
       if (appState.cotizacion.length > 0) {
@@ -1612,9 +1845,7 @@
         return;
       }
 
-      let sumMin = 0;
-      let sumMax = 0;
-
+      let sumMin = 0, sumMax = 0;
       list.innerHTML = appState.cotizacion.map((it, idx) => {
         sumMin += it.minUSD;
         sumMax += it.maxUSD;
@@ -1647,9 +1878,7 @@
       const asunto = document.getElementById('cotAsunto').value.trim() || 'Asistencia y Representación Jurídica';
       const modo = document.getElementById('cotModoPrecio').value;
 
-      let totMin = 0;
-      let totMax = 0;
-
+      let totMin = 0, totMax = 0;
       const detalleLineas = appState.cotizacion.map((it, idx) => {
         totMin += it.minUSD;
         totMax += it.maxUSD;
@@ -1672,7 +1901,7 @@
       if (modo === 'MAX') totalFinalTxt = `Total Honorarios Profesionales: *${fmtUSD(totMax)}* (${fmtVES(totMax)})`;
 
       return [
-        `⚖️ *ESCRITORIO JURÍDICO ZERPA PONTE*`,
+        `⚖️ *ESCRITORIO JURÍDICO ZERPA PONTE (TREZE)*`,
         `_"Veritas Ante Omnia"_`,
         `Abg. Norman José Zerpa Ponte | INPREABOGADO N.° 305.057`,
         `Pampatar, Nueva Esparta • Tel: +58 414-7913935`,
@@ -1709,11 +1938,11 @@
       window._toastId = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
-    // Inicialización de eventos
     function init() {
       cargarEstadoSeguro();
       document.getElementById('inputTasaBCV').value = appState.tasaBCV;
       renderSelectAreas();
+      renderSelectActuacionesDelArea();
       actualizarPanelResultado();
       renderListaActuaciones();
       renderCotizacion();
@@ -1723,7 +1952,7 @@
         btn.addEventListener('click', () => cambiarPestana(btn.dataset.tab));
       });
 
-      // Tasa BCV en tiempo real
+      // Tasa BCV
       document.getElementById('inputTasaBCV').addEventListener('input', (e) => {
         const v = parseFloat(e.target.value);
         appState.tasaBCV = v > 0 ? v : 1;
@@ -1733,12 +1962,43 @@
         renderCotizacion();
       });
 
-      // Buscador instantáneo
+      // Buscador desplegable al tocar o escribir
       const inputSearch = document.getElementById('inputSearch');
       const btnClear = document.getElementById('btnClearSearch');
+      const btnToggleDD = document.getElementById('btnToggleDropdown');
+
+      inputSearch.addEventListener('focus', () => abrirDropdownBusqueda());
+      inputSearch.addEventListener('click', () => abrirDropdownBusqueda());
+
+      btnToggleDD.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const dd = document.getElementById('autocompleteDropdown');
+        if (dd.classList.contains('hidden')) abrirDropdownBusqueda();
+        else cerrarDropdownBusqueda();
+      });
+
       inputSearch.addEventListener('input', (e) => {
         appState.busqueda = e.target.value;
         btnClear.classList.toggle('hidden', !appState.busqueda);
+
+        // Si el usuario escribe algo y tenía una modalidad distinta, cambiamos a TODOS para no ocultar resultados
+        if (appState.busqueda.trim().length > 0 && appState.modalidad !== 'TODOS') {
+          appState.modalidad = 'TODOS';
+          actualizarBotonesModalidad();
+        }
+
+        const coincidencias = buscarCoincidenciasGlobales(appState.busqueda);
+        if (coincidencias.length > 0) {
+          appState.areaId = coincidencias[0].areaId;
+          appState.itemSeleccionado = coincidencias[0].item;
+          appState.itemAreaNombre = coincidencias[0].areaNombre;
+          document.getElementById('selectArea').value = appState.areaId;
+          renderSelectActuacionesDelArea();
+          document.getElementById('selectActuacion').value = coincidencias[0].item.id;
+          actualizarPanelResultado();
+        }
+
+        abrirDropdownBusqueda();
         renderListaActuaciones();
       });
 
@@ -1746,7 +2006,34 @@
         appState.busqueda = '';
         inputSearch.value = '';
         btnClear.classList.add('hidden');
+        abrirDropdownBusqueda();
         renderListaActuaciones();
+      });
+
+      // Chips de acceso rápido
+      document.querySelectorAll('.chip-btn').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const term = chip.dataset.chip;
+          appState.busqueda = term;
+          inputSearch.value = term;
+          btnClear.classList.remove('hidden');
+          appState.modalidad = 'TODOS';
+          actualizarBotonesModalidad();
+
+          const coincidencias = buscarCoincidenciasGlobales(term);
+          if (coincidencias.length > 0) {
+            seleccionarDesdeDropdown(coincidencias[0].areaId, coincidencias[0].item.id);
+          }
+          renderListaActuaciones();
+        });
+      });
+
+      // Cerrar desplegable al tocar fuera
+      document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('searchWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          cerrarDropdownBusqueda();
+        }
       });
 
       // Selector de Área
@@ -1755,13 +2042,20 @@
         appState.busqueda = '';
         inputSearch.value = '';
         btnClear.classList.add('hidden');
+        cerrarDropdownBusqueda();
         const areaObj = AREAS_JURIDICAS.find(a => a.id === appState.areaId);
         if (areaObj && areaObj.items.length > 0) {
           appState.itemSeleccionado = areaObj.items[0];
           appState.itemAreaNombre = areaObj.corto;
         }
+        renderSelectActuacionesDelArea();
         actualizarPanelResultado();
         renderListaActuaciones();
+      });
+
+      // Selector de Actuación Específica
+      document.getElementById('selectActuacion').addEventListener('change', (e) => {
+        seleccionarDesdeDropdown(appState.areaId, e.target.value);
       });
 
       // Botones de Modalidad
@@ -1775,6 +2069,7 @@
             if (match) {
               appState.itemSeleccionado = match;
               appState.itemAreaNombre = areaObj.corto;
+              document.getElementById('selectActuacion').value = match.id;
             }
           }
           actualizarPanelResultado();
@@ -1823,7 +2118,7 @@
         renderListaActuaciones();
       });
 
-      // Agregar actuación principal al presupuesto
+      // Agregar al presupuesto
       document.getElementById('btnAgregarActual').addEventListener('click', () => {
         const calc = calcularHonorariosFinales();
         if (calc.minUSD <= 0) {
@@ -1843,7 +2138,6 @@
         mostrarToast('Agregado a Cotización');
       });
 
-      // Vaciar cotización
       document.getElementById('btnLimpiarCot').addEventListener('click', () => {
         appState.cotizacion = [];
         guardarEstadoSeguro();
@@ -1851,7 +2145,6 @@
         mostrarToast('Presupuesto vaciado');
       });
 
-      // Enviar WhatsApp
       document.getElementById('btnWhatsApp').addEventListener('click', () => {
         const txt = construirMensajeWhatsApp();
         if (!txt) {
@@ -1861,7 +2154,6 @@
         window.location.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(txt);
       });
 
-      // Copiar al portapapeles
       document.getElementById('btnCopiar').addEventListener('click', () => {
         const txt = construirMensajeWhatsApp();
         if (!txt) {
@@ -1880,7 +2172,6 @@
         mostrarToast('Presupuesto copiado');
       });
 
-      // Reset total
       document.getElementById('btnReset').addEventListener('click', () => {
         appState.cantidad = 1;
         appState.complejidad = 1.0;
@@ -1892,6 +2183,7 @@
         document.getElementById('checkTraslado').checked = false;
         inputSearch.value = '';
         btnClear.classList.add('hidden');
+        cerrarDropdownBusqueda();
         actualizarBotonesModalidad();
         actualizarPanelResultado();
         renderListaActuaciones();
